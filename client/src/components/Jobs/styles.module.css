@@ -1,0 +1,232 @@
+.container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 70px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--text-color);
+}
+
+.view_toggle {
+    display: flex;
+    gap: 10px;
+    background: var(--surface-color);
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.toggle_btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: none;
+    color: var(--text-color);
+}
+
+.toggle_btn.active {
+    background: var(--primary-color);
+    color: var(--surface-color);
+}
+
+.loading_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    color: var(--text-color);
+}
+
+.loading_spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.jobs_grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.job_card {
+    background: var(--surface-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-color);
+}
+
+.job_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.recommendation_card {
+    border: 2px solid var(--primary-color);
+}
+
+.match_percentage {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--primary-color);
+    color: var(--surface-color);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.job_card h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 18px;
+}
+
+.company {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin: 0;
+}
+
+.location, .job_type {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.skills_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.skill_tag {
+    background: var(--background-color);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.match_reason {
+    background: var(--background-color);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.match_reason h4 {
+    margin: 0 0 8px 0;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.match_reason p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.error_msg {
+    background-color: var(--error-color);
+    color: var(--surface-color);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.apply_btn {
+    background: var(--primary-color);
+    color: var(--surface-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s, opacity 0.2s;
+    margin-top: auto;
+}
+
+.apply_btn:disabled {
+    background: var(--primary-color);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.apply_btn:not(:disabled):hover {
+    background: var(--primary-hover);
+}
+
+/* Add responsive styles for Jobs component */
+.jobs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .jobs-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .view_toggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .jobs_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job_card {
+        padding: 15px;
+    }
+}
